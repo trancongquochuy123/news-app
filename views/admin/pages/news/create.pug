@@ -1,0 +1,49 @@
+extends ../../layout/default.pug
+
+block content
+    .container.mt-4
+        h1.mb-3 Thêm tin tức
+
+        form(action="/admin/news" method="POST")
+            .mb-3
+                label.form-label(for="title") Tiêu đề
+                input.form-control(type="text" name="title" id="title" required)
+
+            .mb-3
+                label.form-label(for="slug") Slug
+                input.form-control(type="text" name="slug" id="slug")
+
+            .mb-3
+                label.form-label(for="thumbnail") Ảnh thumbnail (URL)
+                input.form-control(type="text" name="thumbnail" id="thumbnail")
+
+            .mb-3
+                label.form-label(for="caption") Caption
+                input.form-control(type="text" name="caption" id="caption")
+
+            .mb-3
+                label.form-label(for="category") Chuyên mục
+                select.form-select(name="category" id="category" required)
+                    option(value="" disabled selected) -- Chọn chuyên mục --
+                    each category in categories
+                        option(value=category._id)= category.name
+
+            .mb-3
+                label.form-label(for="publishedAt") Ngày xuất bản
+                input.form-control(type="datetime-local" name="publishedAt" id="publishedAt")
+
+            .mb-3
+                label.form-label(for="tags") Tags (phân cách bằng dấu phẩy)
+                input.form-control(type="text" name="tags" id="tags" placeholder="GDP, Kinh tế, Xuất khẩu")
+
+            .mb-3
+                label.form-label(for="content") Nội dung
+                textarea#tinymce-editor(name="content")
+
+            .mb-3
+                label.form-label(for="status") Trạng thái
+                select.form-select(name="status" id="status" required)
+                    option(value="active") Hoạt động
+                    option(value="inactive") Không hoạt động
+
+            button.btn.btn-primary(type="submit") Lưu

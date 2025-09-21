@@ -1,0 +1,48 @@
+//- Sidebar Category Item
+mixin categoryItem(category)
+    .list-group-item
+        a(href=`/category/${category.slug}`)
+            i.fas.fa-chevron-right.me-2
+            | #{category.name}
+
+//- Featured News (bài nổi bật)
+mixin featuredNews(article)
+    - 
+        const firstParagraph = article.content && article.content.find(c => c.type === 'paragraph')
+            ? article.content.find(c => c.type === 'paragraph').text.substring(0, 200) + '...'
+            : '';
+    .card.featured-article
+        a(href=`/detail/${article.slug}`)
+            img(src=article.thumbnail alt=article.title)
+        .card-body
+            h5.card-title
+                a(href=`/detail/${article.slug}`) #{article.title}
+            if firstParagraph
+                p.card-text #{firstParagraph}
+            a.btn.btn-read-more(href=`/detail/${article.slug}`)
+                i.fas.fa-arrow-right.me-2
+                | Đọc tiếp
+
+//- News Item (các tin khác)
+mixin newsItem(article)
+    -
+        const shortText = article.content && article.content.find(c => c.type === 'paragraph')
+            ? article.content.find(c => c.type === 'paragraph').text.substring(0, 120) + '...'
+            : '';
+    .news-item.d-flex
+        a(href=`/detail/${article.slug}`)
+            img(src=article.thumbnail alt=article.title)
+        .flex-grow-1
+            h6
+                a(href=`/detail/${article.slug}`) #{article.title}
+            if shortText
+                p #{shortText}
+
+//- Ad box
+mixin adBox(title, icon, image, desc)
+    .ad-container
+        h6
+            i(class=icon + " me-2")
+            | #{title}
+        img(src=image alt=title)
+        p #{desc}

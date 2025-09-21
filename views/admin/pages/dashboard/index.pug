@@ -1,0 +1,23 @@
+extends ../../layout/default.pug
+
+//- Khi render: res.render('index', { title: 'Bảng điều khiển', user: 'Quốc Huy', active: 'dashboard' })
+
+block content
+    .d-flex.justify-content-between.align-items-center.mb-3
+        h1.h4.mb-0 Bảng điều khiển
+        nav(aria-label="breadcrumb")
+            ol.breadcrumb.mb-0
+                li.breadcrumb-item
+                    a(href="/admin") Trang chủ
+                li.breadcrumb-item.active(aria-current="page") Dashboard
+
+    .row.g-3
+        .col-12.col-lg-8
+            .card
+                .card-body
+                    h5.card-title Thống kê nhanh
+                    .row
+                        .col-6
+                            .border.rounded.p-3.mb-2
+                                small.text-muted Tổng số bài báo hiện nay
+                                h3.mb-0 #{totalNews}

@@ -1,0 +1,26 @@
+//- partials/header.pug
+//- Thêm biến `user` để hiển thị tên (ví dụ: res.render('index', { user: 'Quốc Huy' }))
+nav.navbar.bg-light.border-bottom
+    .container-fluid
+        .d-flex.align-items-center.w-100
+            //- nút toggle sidebar (đơn giản)
+            button.btn.btn-sm.btn-outline-secondary.me-3(type="button" data-bs-toggle="collapse" data-bs-target="#sidebar" aria-expanded="true" aria-controls="sidebar")
+                i.bi.bi-list
+            a.navbar-brand(href="/admin") Admin Panel
+
+            //- spacer
+            .ms-auto.d-flex.align-items-center.gap-3
+                // notification example
+                a.nav-link(href="#") 
+                    i.bi.bi-bell
+                // user
+                .dropdown
+                    a.btn.btn-sm.btn-outline-secondary.dropdown-toggle(href="#" role="button" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false")
+                        | #{user || 'Admin'}
+                    ul.dropdown-menu.dropdown-menu-end(aria-labelledby="userMenu")
+                        li
+                            a.dropdown-item(href="#") Hồ sơ
+                        li
+                            hr.dropdown-divider
+                        li
+                            a.dropdown-item(href="/logout") Đăng xuất

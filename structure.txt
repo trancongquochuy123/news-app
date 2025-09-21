@@ -1,0 +1,104 @@
+news-app.
+|   .env
+|   .gitignore
+|   index.js
+|   package-lock.json
+|   package.json
+|   README.md
+|   struct.txt
+|   structure.txt
+|   
++---config
+|       cloudinary.js
+|       database.js
+|       system.js
+|       
++---controllers
+|   +---admin
+|   |       dashboard.controller.js
+|   |       new.controller.js
+|   |       
+|   \---client
+|           home.controller.js
+|           search.controller.js
+|           
++---data
+|       seed.js
+|       
++---helper
+|       home.js
+|       new.js
+|       
++---models
+|       category.model.js
+|       new.model.js
+|       user.model.js
+|       
++---node_modules
+|
++---public
+|   +---admin
+|   |   \---js
+|   |           tinymce-config.js
+|   |           
+|   +---css
+|   |       style.css
+|   |       
+|   +---images
+|   |       favicon.ico
+|   |       logo.jpg
+|   |       
+|   +---js
+|   |       script.js
+|   |       
+|   \---uploads
++---routes
+|   +---admin
+|   |       dashboard.route.js
+|   |       index.route.js
+|   |       new.route.js
+|   |       
+|   \---client
+|           home.route.js
+|           index.route.js
+|           search.route.js
+|           
++---uploads
+\---views
+    +---admin
+    |   +---layout
+    |   |       default.pug
+    |   |       
+    |   +---mixins
+    |   +---pages
+    |   |   +---dashboard
+    |   |   |       index.pug
+    |   |   |       
+    |   |   \---news
+    |   |           create.pug
+    |   |           edit.pug
+    |   |           index.pug
+    |   |           
+    |   \---partials
+    |           header.pug
+    |           sider.pug
+    |           
+    \---client
+        +---layout
+        |       default.pug
+        |       
+        +---mixins
+        |       detail.pug
+        |       news.pug
+        |       
+        +---pages
+        |   \---news
+        |           detail.pug
+        |           index.pug
+        |           search.pug
+        |           
+        \---partials
+                footer.pug
+                header.pug
+                news-items.pug
+                

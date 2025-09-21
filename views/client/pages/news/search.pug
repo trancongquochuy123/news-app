@@ -1,0 +1,36 @@
+extends ../../layout/default.pug
+
+block main
+    .container.mt-4
+        // Mobile Search
+        .d-lg-none.mb-4
+            form#mobileSearchForm(method='GET' action='/search')
+                .search-container
+                    input.form-control.search-input(type='search' name='q' id='mobileSearchInput' placeholder='Nhập nội dung tìm kiếm...' value=q || '')
+                    button.search-btn(type='submit')
+                        i.fas.fa-search
+
+        // Search Results
+        #searchResults
+            if q && q.length > 0
+                if results && results.length > 0
+                    .search-results-header
+                        h3 Kết quả tìm kiếm cho: 
+                            span.text-primary "#{q}"
+                        p.text-muted.mb-0 Tìm thấy #{results.length} kết quả
+
+                    each news in results
+                        .news-card
+                            a.news-title(href=`/detail/${news.slug}`)= news.title
+                            p.news-caption= news.caption || news.description
+                else
+                    .no-results
+                        i.fas.fa-search.fa-3x.mb-3
+                        h4 Không tìm thấy kết quả
+                        p Không có tin tức nào phù hợp với từ khóa 
+                            strong "#{q}"
+                        p.text-muted Hãy thử với từ khóa khác hoặc kiểm tra lại cách viết.
+            else
+                .text-center.text-muted
+                    i.fas.fa-search.fa-3x.mb-3
+                    p Nhập từ khóa để tìm kiếm tin tức

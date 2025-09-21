@@ -1,0 +1,32 @@
+extends ../../layout/default.pug
+include ../../mixins/news.pug
+
+block main
+    .container.main-content
+        .row
+            // Left Sidebar
+            .col-lg-3.mb-4
+                .card.sidebar-card
+                    .card-header
+                        i.fas.fa-list.me-2
+                        | Chuyên mục
+                    .list-group.list-group-flush
+                        each cat in categories
+                            +categoryItem(cat)
+
+            // Main Content
+            .col-lg-6.mb-4
+                h4.section-title Tin nổi bật
+                if featured
+                    +featuredNews(featured)
+
+                h4.section-title Các tin khác
+                each item in news
+                    +newsItem(item)
+
+            // Right Sidebar
+            .col-lg-3.mb-4
+                h5.section-title Quảng cáo
+                +adBox("Quảng cáo", "fas fa-bullhorn", "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=80", "Khám phá sản phẩm mới nhất")
+                +adBox("Tin nổi bật", "fas fa-star", "https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=300&q=80", "Sự kiện quan trọng tuần này")
+

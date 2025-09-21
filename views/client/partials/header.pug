@@ -1,0 +1,44 @@
+nav.navbar.navbar-expand-lg.navbar-light.bg-white.shadow-sm
+  .container
+    // Logo
+    a.navbar-brand(href='/')
+      img(src='/images/logo.png' alt='VietNamNet')
+    
+    // Search Box
+    .search-container.mx-auto.d-none.d-lg-block
+      form#searchForm(method='GET' action='/search')
+        input.form-control.search-input(type='search' name='q' id='searchInput' placeholder='Nhập nội dung tìm kiếm...' value=q || '')
+        button.search-btn(type='submit')
+          i.fas.fa-search
+    
+    // Mobile Toggle
+    button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav')
+      span.navbar-toggler-icon
+    
+    // Navigation Menu
+    #navbarNav.collapse.navbar-collapse
+      ul.navbar-nav.ms-auto
+        li.nav-item
+          a.nav-link.hot(href='#') NÓNG
+        li.nav-item
+          a.nav-link(href='#') MỚI
+        li.nav-item
+          a.nav-link(href='#') VIDEO
+        li.nav-item.dropdown
+          a#navbarDropdown.nav-link.dropdown-toggle(href='#' role='button' data-bs-toggle='dropdown')
+            | CHỦ ĐỀ
+          ul.dropdown-menu
+            li
+              a.dropdown-item(href='#') Thể thao
+            li
+              a.dropdown-item(href='#') Sức khỏe
+            li
+              a.dropdown-item(href='#') Giải trí
+            li
+              a.dropdown-item(href='#') Kinh doanh
+            li
+              a.dropdown-item(href='#') Du lịch
+            li
+              hr.dropdown-divider
+            li
+              a.dropdown-item(href='#') Tất cả chủ đề

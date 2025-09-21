@@ -1,0 +1,84 @@
+extends ../../layout/default.pug
+
+block content
+    .container.mt-4
+        .d-flex.justify-content-between.align-items-center.mb-3
+            h1.mb-0 Quản lý News
+            a.btn.btn-primary(href='/admin/news/new') Thêm bài viết
+
+        if success
+            .alert.alert-success= success
+        if error
+            .alert.alert-danger= error
+
+        form.row.g-2.mb-3(method='GET' action='/admin/news')
+            .col-md-4
+                input.form-control(type='text' name='q' placeholder='Tìm theo tiêu đề...' value=(q || ''))
+            .col-md-3
+                select.form-select(name='status')
+                    option(value='') --Tất cả trạng thái--
+                    option(value='active' selected=(status == 'active')) Hoạt động
+                    option(value='inactive' selected=(status == 'inactive')) Không hoạt động
+            .col-md-3
+                input.form-control(type='date' name='from' value=(from || ''))
+            .col-md-2.text-end
+                button.btn.btn-outline-secondary(type='submit') Lọc
+
+        table.table.table-hover.table-striped
+            thead
+                tr
+                    th ID
+                    th Tiêu đề
+                    th Ảnh
+                    th Ngày đăng
+                    th Lượt xem
+                    th Trạng thái
+                    th.text-end Hành động
+            tbody
+                if news && news.length
+                    each item in news
+                        tr
+                            td #{item._id}
+                            td #{item.title}
+                            td
+                                if item.thumbnail
+                                    img(src=item.thumbnail alt='thumb' style='height:40px; width:auto; border-radius:4px;')
+                            td #{item.publishedAt ? moment(item.publishedAt).format("DD/MM/YYYY HH:mm") : '-'}  
+                            td #{item.views || 0}
+                            td
+                                if item.status == 'active'
+                                    span.badge.bg-success Hoạt động
+                                else
+                                    span.badge.bg-secondary Không hoạt động
+                            td.text-end
+                                a.btn.btn-sm.btn-outline-primary.me-1(href=`/admin/news/${item._id}/edit`) Sửa
+                                form.d-inline(method='POST' action=`/admin/news/${item._id}?_method=DELETE`)
+                                    button.btn.btn-sm.btn-outline-danger(type='submit' onclick='return confirm("Bạn có chắc muốn xóa bài viết này?")') Xóa
+                else
+                    tr
+                        td(colspan='7').text-center Không có bài viết nào.
+
+        if pagination && pagination.totalPages > 1
+            nav(aria-label='Page navigation')
+                ul.pagination.justify-content-center
+                    if pagination.hasPrev
+                        li.page-item
+                            a.page-link(href=`?page=${pagination.prev}`) Trước
+                    else
+                        li.page-item.disabled
+                            span.page-link Trước
+
+                    each p in pagination.pages
+                        if p == pagination.current
+                            li.page-item.active
+                                span.page-link #{p}
+                        else
+                            li.page-item
+                                a.page-link(href=`?page=${p}`) #{p}
+
+                    if pagination.hasNext
+                        li.page-item
+                            a.page-link(href=`?page=${pagination.next}`) Sau
+                    else
+                        li.page-item.disabled
+                            span.page-link Sau

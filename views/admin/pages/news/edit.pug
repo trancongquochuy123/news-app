@@ -1,0 +1,57 @@
+extends ../../layout/default.pug
+
+block content
+    .container.mt-4
+        h1.mb-3 Chỉnh sửa tin tức
+
+        form(action=`/admin/news/${news._id}?_method=PUT` method="POST")
+            .mb-3
+                label.form-label(for="title") Tiêu đề
+                input.form-control(type="text" name="title" id="title" required value=news.title)
+
+            .mb-3
+                label.form-label(for="slug") Slug
+                input.form-control(type="text" name="slug" id="slug" value=news.slug)
+
+            .mb-3
+                label.form-label(for="thumbnail") Ảnh thumbnail (URL)
+                input.form-control(type="text" name="thumbnail" id="thumbnail" value=news.thumbnail)
+
+            .mb-3
+                label.form-label(for="caption") Caption
+                input.form-control(type="text" name="caption" id="caption" value=news.caption)
+
+            .mb-3
+                label.form-label(for="category") Chuyên mục
+                select.form-select(name="category" id="category" required)
+                    option(value="" disabled) -- Chọn chuyên mục --
+                    each category in categories
+                        if category._id.toString() === news.category.toString()
+                            option(value=category._id selected)= category.name
+                        else
+                            option(value=category._id)= category.name
+
+            .mb-3
+                label.form-label(for="publishedAt") Ngày xuất bản
+                input.form-control(
+                    type="datetime-local" 
+                    name="publishedAt" 
+                    id="publishedAt" 
+                    value=news.publishedAt ? news.publishedAt.toISOString().slice(0,16) : '' 
+                )
+
+            .mb-3
+                label.form-label(for="tags") Tags (phân cách bằng dấu phẩy)
+                input.form-control(type="text" name="tags" id="tags" value=news.tags ? news.tags.join(', ') : '')
+
+            .mb-3
+                label.form-label(for="content") Nội dung
+                textarea#tinymce-editor(name="content")!= news.contentHtml
+
+            .mb-3
+                label.form-label(for="status") Trạng thái
+                select.form-select(name="status" id="status" required)
+                    option(value="active" selected=(news.status === 'active')) Hoạt động
+                    option(value="inactive" selected=(news.status === 'inactive')) Không hoạt động
+
+            button.btn.btn-primary(type="submit") Cập nhật

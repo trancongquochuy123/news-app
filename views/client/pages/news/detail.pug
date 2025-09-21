@@ -1,0 +1,93 @@
+extends ../../layout/default.pug
+include ../../mixins/detail.pug
+
+block main
+    // Reading Progress Bar
+    #reading-progress.reading-progress
+
+    // Breadcrumb
+    +breadcrumb(categoryName, article.title)
+
+    // Main Content
+    .container
+        .row
+            // Article Content
+            .col-lg-8
+                article.article-content.fade-in
+                    // Article Header
+                    h1.article-title.mb-3= article.title
+                    +articleMeta(article)
+
+                    // Article Image
+                    if article.thumbnail
+                        img.article-image.mb-3(src=article.thumbnail alt=article.title)
+                        if article.caption
+                            p.image-caption= article.caption
+
+                    // Article Content
+                    .article-text
+                        +renderContent(article.content)
+
+                // Social Share
+                //- +socialShare(article.title, `${req.protocol}://${req.get('host')}/${article.slug}`)
+
+                // Related Articles
+                +relatedArticles(relatedArticles)
+
+                // Comments Section
+                +commentsList(article.comments)
+
+            // Sidebar
+            .col-lg-4
+                .sidebar
+                    // Trending Articles
+                    +trendingNews(trendingNews)
+
+                    // Newsletter Signup
+                    .card.sidebar-card.fade-in
+                        .card-header
+                            i.fas.fa-envelope.me-2
+                            | Đăng ký nhận tin
+                        .card-body
+                            p.text-muted Nhận tin tức kinh tế mới nhất qua email
+                            form
+                                .mb-3
+                                    input.form-control(type='email' placeholder='Email của bạn')
+                                button.btn.btn-danger.w-100(type='submit')
+                                    i.fas.fa-bell.me-2
+                                    | Đăng ký
+                            small.text-muted * Chúng tôi tôn trọng quyền riêng tư của bạn
+
+                    // Advertisement
+                    .card.sidebar-card.fade-in
+                        .card-header
+                            i.fas.fa-bullhorn.me-2
+                            | Quảng cáo
+                        .card-body.text-center
+                            img.img-fluid.rounded.mb-3(src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' alt='Quảng cáo')
+                            h6 Đầu tư thông minh
+                            p.text-muted.small Khám phá cơ hội đầu tư hấp dẫn cùng chúng tôi
+                            button.btn.btn-outline-primary.btn-sm Tìm hiểu thêm
+
+                    // Tags
+                    +articleTags(article.tags)
+
+    // Add JavaScript for reading progress
+    script.
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            const progressBar = document.getElementById('reading-progress');
+            const totalHeight = document.body.scrollHeight - window.innerHeight;
+            const progress = (window.pageYOffset / totalHeight) * 100;
+            progressBar.style.width = progress + '%';
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });

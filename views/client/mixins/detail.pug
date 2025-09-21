@@ -1,0 +1,157 @@
+//- mixins/news-mixins.pug
+
+//- Mixin để render nội dung bài viết
+mixin renderContent(content)
+    if content && content.length > 0
+        each item in content
+            case item.type
+                when "paragraph"
+                    p= item.text
+                when "quote"
+                    .highlight-quote= item.text
+                when "heading" 
+                    h3= item.text
+                when "image"
+                    img.article-image(src=item.url alt=item.caption || "")
+                    if item.caption
+                        p.image-caption= item.caption
+
+//- Mixin để render breadcrumb
+mixin breadcrumb(categoryName, articleTitle)
+    .breadcrumb-container
+        .container
+            nav(aria-label='breadcrumb')
+                ol.breadcrumb
+                    li.breadcrumb-item
+                        a(href='/')
+                            i.fas.fa-home.me-1
+                            | Trang chủ
+                    li.breadcrumb-item
+                        a(href='#')= categoryName
+                    li.breadcrumb-item.active= articleTitle
+
+//- Mixin để render thông tin meta của bài viết
+mixin articleMeta(article)
+    .article-meta.mb-3
+        span.text-muted
+            i.fas.fa-calendar.me-2
+            = article.timeAgo
+        span.text-muted.ms-3
+            i.fas.fa-eye.me-2
+            = article.views.toLocaleString() + " lượt xem"
+        span.text-muted.ms-3
+            i.fas.fa-folder.me-2
+            = article.category.name
+
+//- Mixin để render bài viết liên quan
+mixin relatedArticles(articles)
+    if articles && articles.length > 0
+        .related-articles.fade-in
+            h4.related-title Bài viết liên quan
+            each article in articles
+                .related-item.d-flex.mb-3
+                    img.related-image.me-3(
+                        src=article.thumbnail 
+                        alt=article.title
+                        style="width: 80px; height: 60px; object-fit: cover;"
+                    )
+                    .related-content.flex-grow-1
+                        h6
+                            a.text-decoration-none(href=`/${article.slug}`)= article.title
+                        .related-meta
+                            i.far.fa-calendar.me-1
+                            = new Date(article.publishedAt).toLocaleDateString('vi-VN')
+                            |  • 
+                            i.far.fa-eye.me-1
+                            = article.views.toLocaleString() + " lượt xem"
+
+//- Mixin để render trending news trong sidebar
+mixin trendingNews(trendingArticles)
+    if trendingArticles && trendingArticles.length > 0
+        .card.sidebar-card.fade-in
+            .card-header
+                i.fas.fa-fire.me-2
+                | Tin nổi bật
+            .card-body.p-0
+                each article in trendingArticles
+                    .trending-item
+                        .trending-title
+                            a.text-decoration-none.text-dark(href=`/${article.slug}`)= article.title
+                        .trending-meta
+                            i.far.fa-eye.me-1
+                            = article.views.toLocaleString() + " lượt xem • "
+                            = article.timeAgo
+
+//- Mixin để render comment
+mixin commentItem(comment)
+    .comment-item.d-flex.mb-3
+        img.comment-avatar.me-3(
+            src=comment.avatar 
+            alt=comment.author
+            style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%;"
+        )
+        .flex-grow-1
+            .comment-author.fw-bold= comment.author
+            .comment-time.text-muted.small= comment.timeAgo
+            .comment-text.mt-2= comment.text
+
+//- Mixin để render danh sách comments
+mixin commentsList(comments)
+    if comments && comments.length > 0
+        .comments-section.fade-in
+            h4.related-title Bình luận (#{comments.length})
+
+            //- Comment Form
+            .comment-form.mb-4
+                h6.mb-3 Để lại bình luận của bạn
+                form
+                    .row
+                        .col-md-6.mb-3
+                            input.form-control(type='text' placeholder='Họ và tên *' required)
+                        .col-md-6.mb-3
+                            input.form-control(type='email' placeholder='Email *' required)
+                    .mb-3
+                        textarea.form-control(rows='4' placeholder='Nội dung bình luận *' required)
+                    button.btn.btn-danger(type='submit')
+                        i.fas.fa-paper-plane.me-2
+                        | Gửi bình luận
+
+            //- Comments List
+            each comment in comments
+                +commentItem(comment)
+
+            if comments.length > 3
+                .text-center.mt-4
+                    button.btn.btn-outline-danger
+                        i.fas.fa-comments.me-2
+                        | Xem thêm bình luận
+
+//- Mixin để render tags
+mixin articleTags(tags)
+    if tags && tags.length > 0
+        .card.sidebar-card.fade-in
+            .card-header
+                i.fas.fa-tags.me-2
+                | Từ khóa
+            .card-body
+                each tag in tags
+                    span.badge.bg-light.text-dark.me-2.mb-2= tag
+
+//- Mixin để render social share buttons
+mixin socialShare(articleTitle, articleUrl)
+    .social-share.fade-in
+        h5
+            i.fas.fa-share-alt.me-2
+            | Chia sẻ bài viết
+        a.social-btn.facebook(href=`https://www.facebook.com/sharer/sharer.php?u=${articleUrl}` target="_blank")
+            i.fab.fa-facebook-f
+            |  Facebook
+        a.social-btn.twitter(href=`https://twitter.com/intent/tweet?text=${articleTitle}&url=${articleUrl}` target="_blank")
+            i.fab.fa-twitter
+            |  Twitter  
+        a.social-btn.linkedin(href=`https://www.linkedin.com/sharing/share-offsite/?url=${articleUrl}` target="_blank")
+            i.fab.fa-linkedin-in
+            |  LinkedIn
+        a.social-btn.telegram(href=`https://t.me/share/url?url=${articleUrl}&text=${articleTitle}` target="_blank")
+            i.fab.fa-telegram-plane
+            |  Telegram

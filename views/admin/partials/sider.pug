@@ -1,0 +1,18 @@
+//- partials/sider.pug
+//- Biến `active` để đánh dấu menu đang active: e.g. active='dashboard'
+nav#sidebar.collapse.show.col-12.col-md-3.col-lg-2.bg-light.pt-3
+    .position-sticky(style="top:0;")
+        ul.nav.flex-column.px-2
+            li.nav-item.mb-1
+                a.nav-link(class=(active=='dashboard' ? 'active-link' : '') href="/admin")
+                    i.bi.bi-speedometer2.me-2
+                    | Dashboard
+
+            li.nav-item.mb-1
+                a.nav-link(class=(active=='news' ? 'active-link' : '') href="/admin/news")
+                    i.bi.bi-box-seam.me-2
+                    | Bài báo
+
+        //- nhỏ ở dưới (footer sidebar)
+        .px-2.mt-4.text-muted
+            small Bản quyền © #{new Date().getFullYear()}
